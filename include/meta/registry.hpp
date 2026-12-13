@@ -150,6 +150,7 @@
 #include "consoles/purestconsole2channel.hpp"
 #include "consoles/purestconsole3buss.hpp"
 #include "consoles/purestconsole3channel.hpp"
+#include "consoles/purestconsole4.hpp"
 #include "consoles/purestconsolebuss.hpp"
 #include "consoles/purestconsolechannel.hpp"
 #include "distortion/density.hpp"
@@ -1667,6 +1668,14 @@ inline std::unique_ptr<IPlugin<T>> make_purestconsole3channel()
     return std::make_unique<PluginAdapter<T, airwindohhs::purestconsole3channel::PurestConsole3Channel>>(
         airwindohhs::purestconsole3channel::k_name, airwindohhs::purestconsole3channel::k_tags,
         airwindohhs::purestconsole3channel::k_short_description, airwindohhs::purestconsole3channel::k_long_description);
+}
+
+template <typename T>
+inline std::unique_ptr<IPlugin<T>> make_purestconsole4()
+{
+    return std::make_unique<PluginAdapter<T, airwindohhs::purestconsole4::PurestConsole4>>(
+        airwindohhs::purestconsole4::k_name, airwindohhs::purestconsole4::k_tags,
+        airwindohhs::purestconsole4::k_short_description, airwindohhs::purestconsole4::k_long_description);
 }
 
 template <typename T>
@@ -4918,6 +4927,7 @@ inline const std::vector<PluginEntry<T>>& all_plugins()
         { airwindohhs::purestconsole2channel::k_name, "purestconsole2channel", "consoles", airwindohhs::purestconsole2channel::k_tags, airwindohhs::purestconsole2channel::k_short_description, airwindohhs::purestconsole2channel::k_long_description, static_cast<int>(airwindohhs::purestconsole2channel::PurestConsole2Channel<T>::kNumParameters), &make_purestconsole2channel<T> },
         { airwindohhs::purestconsole3buss::k_name, "purestconsole3buss", "consoles", airwindohhs::purestconsole3buss::k_tags, airwindohhs::purestconsole3buss::k_short_description, airwindohhs::purestconsole3buss::k_long_description, static_cast<int>(airwindohhs::purestconsole3buss::PurestConsole3Buss<T>::kNumParameters), &make_purestconsole3buss<T> },
         { airwindohhs::purestconsole3channel::k_name, "purestconsole3channel", "consoles", airwindohhs::purestconsole3channel::k_tags, airwindohhs::purestconsole3channel::k_short_description, airwindohhs::purestconsole3channel::k_long_description, static_cast<int>(airwindohhs::purestconsole3channel::PurestConsole3Channel<T>::kNumParameters), &make_purestconsole3channel<T> },
+        { airwindohhs::purestconsole4::k_name, "purestconsole4", "consoles", airwindohhs::purestconsole4::k_tags, airwindohhs::purestconsole4::k_short_description, airwindohhs::purestconsole4::k_long_description, static_cast<int>(airwindohhs::purestconsole4::PurestConsole4<T>::kNumParameters), &make_purestconsole4<T> },
         { airwindohhs::purestconsolebuss::k_name, "purestconsolebuss", "consoles", airwindohhs::purestconsolebuss::k_tags, airwindohhs::purestconsolebuss::k_short_description, airwindohhs::purestconsolebuss::k_long_description, static_cast<int>(airwindohhs::purestconsolebuss::PurestConsoleBuss<T>::kNumParameters), &make_purestconsolebuss<T> },
         { airwindohhs::purestconsolechannel::k_name, "purestconsolechannel", "consoles", airwindohhs::purestconsolechannel::k_tags, airwindohhs::purestconsolechannel::k_short_description, airwindohhs::purestconsolechannel::k_long_description, static_cast<int>(airwindohhs::purestconsolechannel::PurestConsoleChannel<T>::kNumParameters), &make_purestconsolechannel<T> },
         { airwindohhs::density::k_name, "density", "distortion", airwindohhs::density::k_tags, airwindohhs::density::k_short_description, airwindohhs::density::k_long_description, static_cast<int>(airwindohhs::density::Density<T>::kNumParameters), &make_density<T> },
