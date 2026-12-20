@@ -332,6 +332,7 @@
 #include "noise/noise.hpp"
 #include "noise/silhouette.hpp"
 #include "noise/tapedust.hpp"
+#include "noise/tapedustfix.hpp"
 #include "noise/texturize.hpp"
 #include "noise/texturizems.hpp"
 #include "noise/voiceofthestarship.hpp"
@@ -3126,6 +3127,14 @@ inline std::unique_ptr<IPlugin<T>> make_tapedust()
 }
 
 template <typename T>
+inline std::unique_ptr<IPlugin<T>> make_tapedustfix()
+{
+    return std::make_unique<PluginAdapter<T, airwindohhs::tapedustfix::TapeDustFix>>(
+        airwindohhs::tapedustfix::k_name, airwindohhs::tapedustfix::k_tags,
+        airwindohhs::tapedustfix::k_short_description, airwindohhs::tapedustfix::k_long_description);
+}
+
+template <typename T>
 inline std::unique_ptr<IPlugin<T>> make_texturize()
 {
     return std::make_unique<PluginAdapter<T, airwindohhs::texturize::Texturize>>(
@@ -5100,6 +5109,7 @@ inline const std::vector<PluginEntry<T>>& all_plugins()
         { airwindohhs::noise::k_name, "noise", "noise", airwindohhs::noise::k_tags, airwindohhs::noise::k_short_description, airwindohhs::noise::k_long_description, static_cast<int>(airwindohhs::noise::Noise<T>::kNumParameters), &make_noise<T> },
         { airwindohhs::silhouette::k_name, "silhouette", "noise", airwindohhs::silhouette::k_tags, airwindohhs::silhouette::k_short_description, airwindohhs::silhouette::k_long_description, static_cast<int>(airwindohhs::silhouette::Silhouette<T>::kNumParameters), &make_silhouette<T> },
         { airwindohhs::tapedust::k_name, "tapedust", "noise", airwindohhs::tapedust::k_tags, airwindohhs::tapedust::k_short_description, airwindohhs::tapedust::k_long_description, static_cast<int>(airwindohhs::tapedust::TapeDust<T>::kNumParameters), &make_tapedust<T> },
+        { airwindohhs::tapedustfix::k_name, "tapedustfix", "noise", airwindohhs::tapedustfix::k_tags, airwindohhs::tapedustfix::k_short_description, airwindohhs::tapedustfix::k_long_description, static_cast<int>(airwindohhs::tapedustfix::TapeDustFix<T>::kNumParameters), &make_tapedustfix<T> },
         { airwindohhs::texturize::k_name, "texturize", "noise", airwindohhs::texturize::k_tags, airwindohhs::texturize::k_short_description, airwindohhs::texturize::k_long_description, static_cast<int>(airwindohhs::texturize::Texturize<T>::kNumParameters), &make_texturize<T> },
         { airwindohhs::texturizems::k_name, "texturizems", "noise", airwindohhs::texturizems::k_tags, airwindohhs::texturizems::k_short_description, airwindohhs::texturizems::k_long_description, static_cast<int>(airwindohhs::texturizems::TexturizeMS<T>::kNumParameters), &make_texturizems<T> },
         { airwindohhs::voiceofthestarship::k_name, "voiceofthestarship", "noise", airwindohhs::voiceofthestarship::k_tags, airwindohhs::voiceofthestarship::k_short_description, airwindohhs::voiceofthestarship::k_long_description, static_cast<int>(airwindohhs::voiceofthestarship::VoiceOfTheStarship<T>::kNumParameters), &make_voiceofthestarship<T> },
